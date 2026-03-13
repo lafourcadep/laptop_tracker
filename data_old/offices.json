@@ -1,0 +1,42 @@
+[
+  {
+    "id": "b176_ket1_1",
+    "name": "B176",
+    "batiment": "K",
+    "etage": "ET1",
+    "capacity": 1,
+    "reseaux": [
+      "A",
+      "O",
+      "C"
+    ],
+    "materiel": "1 poste C windows, 1 poste O linux",
+    "coffres": ""
+  },
+  {
+    "id": "a140_ket1_1",
+    "name": "A140",
+    "batiment": "K",
+    "etage": "ET1",
+    "capacity": 1,
+    "reseaux": [
+      "O",
+      "C"
+    ],
+    "materiel": "1 poste C windows, 1 poste O linux",
+    "coffres": ""
+  },
+  {
+    "id": "b180_ket1_2",
+    "name": "B180",
+    "batiment": "K",
+    "etage": "ET1",
+    "capacity": 2,
+    "reseaux": [
+      "A",
+      "O"
+    ],
+    "materiel": "",
+    "coffres": ""
+  }
+]

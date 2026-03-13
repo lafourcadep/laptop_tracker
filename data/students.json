@@ -1,0 +1,21 @@
+[
+  {
+    "id": "paullafourcade_607406",
+    "name": "Paul Lafourcade",
+    "encadrant": "N/A",
+    "badgeId": "607406",
+    "photo": "static/photo_paullafourcade_607406.jpg",
+    "departement": "DPEM",
+    "service": "SD2M",
+    "laboratoire": "LD2M"
+  },
+  {
+    "id": "thopargana_324830",
+    "name": "Th\u00e9o Pargana",
+    "encadrant": "Paul Lafourcade",
+    "badgeId": "324830",
+    "departement": "DPEM",
+    "service": "SD2M",
+    "laboratoire": "LD2M"
+  }
+]

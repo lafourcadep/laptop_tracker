@@ -1,0 +1,21 @@
+[
+  {
+    "id": "dell_sn34238",
+    "name": "DELL SN34238",
+    "brand": "DELL",
+    "year": 2026,
+    "serialNumber": "SN34238",
+    "capacity": 1
+  },
+  {
+    "id": "hp_sn38432",
+    "name": "HP SN38432",
+    "brand": "HP",
+    "year": 2025,
+    "serialNumber": "SN38432",
+    "autorisationSortie": "oui",
+    "autorisationDate": "2026-03-03",
+    "autorisationNumero": "163546",
+    "capacity": 1
+  }
+]

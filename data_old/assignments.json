@@ -1,0 +1,23 @@
+[
+  {
+    "id": "thopargana_324830_b180_ket1_1_2026-02-02",
+    "studentId": "thopargana_324830",
+    "officeId": "b180_ket1_2",
+    "startDate": "2026-02-02",
+    "endDate": "2026-02-27"
+  },
+  {
+    "id": "paullafourcade_607406_b176_ket1_1_2026-02-02",
+    "studentId": "paullafourcade_607406",
+    "officeId": "b176_ket1_1",
+    "startDate": "2026-02-02",
+    "endDate": "2028-04-01"
+  },
+  {
+    "id": "paullafourcade_607406_dell_sn34238_2026-01-01",
+    "studentId": "paullafourcade_607406",
+    "officeId": "dell_sn34238",
+    "startDate": "2026-01-01",
+    "endDate": "2026-12-31"
+  }
+]

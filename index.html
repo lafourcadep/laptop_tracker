@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Ordinateurs Portables</title>
+    <link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="static/logo_cea.svg.png" alt="CEA" class="header-logo">
+            <h1>Gestion des Ordinateurs Portables</h1>
+            <div class="header-actions">
+                <button id="refreshBtn" class="btn btn-primary">Actualiser</button>
+                <button id="downloadBtn" class="btn btn-success">Exporter JSON</button>
+            </div>
+        </header>
+
+        <!-- Navigation par onglets -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="offices">Ordinateurs</button>
+            <button class="tab-btn" data-tab="students">Personnel</button>
+            <button class="tab-btn" data-tab="assignments">Affectations</button>
+            <button class="tab-btn" data-tab="timeline">Planning</button>
+        </nav>
+
+        <!-- Onglet Ordinateurs -->
+        <div id="offices-tab" class="tab-content active">
+            <section class="section">
+                <h2>Ajouter un ordinateur</h2>
+                <form id="officeForm" class="form">
+                    <div class="form-group form-group-narrow">
+                        <label for="officeBrand">Marque</label>
+                        <input type="text" id="officeBrand" required>
+                    </div>
+                    <div class="form-group form-group-narrow">
+                        <label for="officeYear">Année d'achat</label>
+                        <input type="number" id="officeYear" min="2000" max="2100" required>
+                    </div>
+                    <div class="form-group form-group-narrow">
+                        <label for="officeSerial">Numéro de série</label>
+                        <input type="text" id="officeSerial" required>
+                    </div>
+                    <div class="form-group form-group-narrow">
+                        <label for="officeAutorisation">Autorisation de sortie</label>
+                        <select id="officeAutorisation" onchange="toggleAutorisationFields('officeAutorisationDetails')">
+                            <option value="non">Non</option>
+                            <option value="oui">Oui</option>
+                        </select>
+                    </div>
+                    <div id="officeAutorisationDetails" style="display:none">
+                        <div class="form-group form-group-narrow">
+                            <label for="officeAutorisationDate">Date de l'autorisation</label>
+                            <input type="date" id="officeAutorisationDate">
+                        </div>
+                        <div class="form-group form-group-narrow">
+                            <label for="officeAutorisationNumero">N° d'accord</label>
+                            <input type="text" id="officeAutorisationNumero">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                </form>
+            </section>
+
+            <section class="section">
+                <h2>Liste des ordinateurs</h2>
+                <div id="officesTable"></div>
+            </section>
+        </div>
+
+        <!-- Onglet Etudiants -->
+        <div id="students-tab" class="tab-content">
+            <section class="section">
+                <h2>Ajouter une personne </h2>
+                <form id="studentForm" class="form">
+                    <div class="form-group">
+                        <label for="studentName">Nom</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentEmail">Encadrant</label>
+                        <input type="text" id="studentEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentId">Numéro de badge</label>
+                        <input type="text" id="studentId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentDepartement">Département</label>
+                        <input type="text" id="studentDepartement">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentService">Service</label>
+                        <input type="text" id="studentService">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentLaboratoire">Laboratoire</label>
+                        <input type="text" id="studentLaboratoire">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentPhoto">Photo (optionnel)</label>
+                        <input type="file" id="studentPhoto" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                </form>
+            </section>
+
+            <section class="section">
+                <h2>Liste des personnes</h2>
+                <div id="studentsTable"></div>
+            </section>
+        </div>
+
+        <!-- Onglet Affectations -->
+        <div id="assignments-tab" class="tab-content">
+            <section class="section">
+                <h2>Créer une affectation</h2>
+                <form id="assignmentForm" class="form">
+                    <div class="form-group">
+                        <label for="assignStudent">Etudiant</label>
+                        <select id="assignStudent" required>
+                            <option value="">-- Choisir un etudiant --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignOffice">Ordinateur</label>
+                        <select id="assignOffice" required>
+                            <option value="">-- Choisir un ordinateur --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignStartDate">Date de début</label>
+                        <input type="date" id="assignStartDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignEndDate">Date de fin</label>
+                        <input type="date" id="assignEndDate" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Créer l'affectation</button>
+                </form>
+            </section>
+
+            <section class="section">
+                <h2>Affectations en cours</h2>
+                <div id="assignmentsTable"></div>
+            </section>
+        </div>
+
+        <!-- Onglet Planning -->
+        <div id="timeline-tab" class="tab-content">
+            <section class="section">
+                <h2>Planning d'utilisation des ordinateurs</h2>
+                <div class="timeline-legend">
+                    <div class="legend-item">
+                        <span class="legend-color available"></span>
+                        <span>Place disponible</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color full"></span>
+                        <span>Complet</span>
+                    </div>
+                </div>
+                <div id="timelineContainer"></div>
+            </section>
+        </div>
+
+        <!-- Zone de messages -->
+        <div id="messageArea" class="message-area"></div>
+    </div>
+
+    <!-- Modal modification ordinateur -->
+    <div id="editOfficeModal" class="modal-overlay">
+        <div class="modal">
+            <h2>Modifier l'ordinateur</h2>
+            <form id="editOfficeForm">
+                <div class="form-group form-group-narrow">
+                    <label for="editOfficeBrand">Marque</label>
+                    <input type="text" id="editOfficeBrand" required>
+                </div>
+                <div class="form-group form-group-narrow">
+                    <label for="editOfficeYear">Année d'achat</label>
+                    <input type="number" id="editOfficeYear" min="2000" max="2100" required>
+                </div>
+                <div class="form-group form-group-narrow">
+                    <label for="editOfficeSerial">Numéro de série</label>
+                    <input type="text" id="editOfficeSerial" required>
+                </div>
+                <div class="form-group form-group-narrow">
+                    <label for="editOfficeAutorisation">Autorisation de sortie</label>
+                    <select id="editOfficeAutorisation" onchange="toggleAutorisationFields('editOfficeAutorisationDetails')">
+                        <option value="non">Non</option>
+                        <option value="oui">Oui</option>
+                    </select>
+                </div>
+                <div id="editOfficeAutorisationDetails" style="display:none">
+                    <div class="form-group form-group-narrow">
+                        <label for="editOfficeAutorisationDate">Date de l'autorisation</label>
+                        <input type="date" id="editOfficeAutorisationDate">
+                    </div>
+                    <div class="form-group form-group-narrow">
+                        <label for="editOfficeAutorisationNumero">N° d'accord</label>
+                        <input type="text" id="editOfficeAutorisationNumero">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditOfficeModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal modification affectation -->
+    <div id="editAssignmentModal" class="modal-overlay">
+        <div class="modal">
+            <h2>Modifier l'affectation</h2>
+            <form id="editAssignmentForm">
+                <div class="form-group">
+                    <label for="editAssignStudent">Étudiant</label>
+                    <select id="editAssignStudent" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="editAssignOffice">Ordinateur</label>
+                    <select id="editAssignOffice" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="editAssignStartDate">Date de début</label>
+                    <input type="date" id="editAssignStartDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="editAssignEndDate">Date de fin</label>
+                    <input type="date" id="editAssignEndDate" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditAssignmentModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal modification etudiant -->
+    <div id="editStudentModal" class="modal-overlay">
+        <div class="modal">
+            <h2>Modifier l'etudiant</h2>
+            <form id="editStudentForm">
+                <div class="form-group">
+                    <label for="editStudentName">Nom</label>
+                    <input type="text" id="editStudentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStudentEncadrant">Encadrant</label>
+                    <input type="text" id="editStudentEncadrant" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStudentBadgeId">Numéro de badge</label>
+                    <input type="text" id="editStudentBadgeId" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStudentDepartement">Département</label>
+                    <input type="text" id="editStudentDepartement">
+                </div>
+                <div class="form-group">
+                    <label for="editStudentService">Service</label>
+                    <input type="text" id="editStudentService">
+                </div>
+                <div class="form-group">
+                    <label for="editStudentLaboratoire">Laboratoire</label>
+                    <input type="text" id="editStudentLaboratoire">
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js?v=11"></script>
+</body>
+</html>
