@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 
 PORT = 8000
-ENTITY_TYPES = ('offices', 'students', 'assignments')
+ENTITY_TYPES = ('laptops', 'students', 'assignments')
 DATA_DIR = Path('data')
 ARCHIVE_DIR = Path('data_old')
 

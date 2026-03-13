@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 8000;
-const ENTITY_TYPES = ['offices', 'students', 'assignments'];
+const ENTITY_TYPES = ['laptops', 'students', 'assignments'];
 const DATA_DIR = path.join(__dirname, 'data');
 const ARCHIVE_DIR = path.join(__dirname, 'data_old');
 

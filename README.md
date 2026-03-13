@@ -5,29 +5,38 @@ A simple web application to manage students, offices, and their assignments with
 ## Features
 
 - **Office Management**: Register and delete offices with capacity limits
-- **Student Management**: Register and delete students with their information
+- **Student Management**: Register and delete students with optional profile photos
 - **Assignment Management**: Assign students to offices with date ranges
 - **Timeline Visualization**: View office occupancy over time with color-coded capacity status
-- **Data Persistence**: Manual JSON file editing with automatic refresh
+- **Data Persistence**: Changes save automatically via the server API
 - **Validation**: Prevents capacity overflows and invalid date ranges
 
 ## Technology Stack
 
 - **Frontend**: Vanilla HTML, CSS, and JavaScript (no frameworks)
-- **Data Storage**: Local JSON file (`data.json`)
-- **Server**: Python 3 HTTP server or Node.js HTTP server
+- **Data Storage**: Three JSON files under `data/` (`laptops.json`, `students.json`, `assignments.json`)
+- **Server**: Python 3 HTTP server or Node.js HTTP server (functionally identical)
 
 ## File Structure
 
 ```
-office_tracker/
-├── index.html       # Main HTML page
-├── styles.css       # All CSS styles
-├── app.js          # Application logic
-├── data.json       # Data storage
-├── server.py       # Python HTTP server
-├── server.js       # Node.js HTTP server
-└── README.md       # This file
+laptop_tracker/
+├── index.html              # Main HTML page
+├── styles.css              # All CSS styles
+├── app.js                  # Application logic
+├── server.py               # Python HTTP server
+├── server.js               # Node.js HTTP server
+├── data/
+│   ├── laptops.json        # Laptop records
+│   ├── students.json       # Student records
+│   └── assignments.json    # Assignment records
+├── data_old/
+│   ├── laptops.json        # Archived (deleted) laptops
+│   ├── students.json       # Archived (deleted) students
+│   └── assignments.json    # Archived (deleted) assignments
+├── static/                 # Uploaded student photos
+├── data.json               # Legacy artifact (not used)
+└── README.md               # This file
 ```
 
 ## Setup Instructions
@@ -42,7 +51,7 @@ office_tracker/
 
 1. **Open Terminal** and navigate to the project directory:
    ```bash
-   cd office_tracker
+   cd laptop_tracker
    ```
 
 2. **Start the server** using either Python or Node.js:
@@ -61,8 +70,6 @@ office_tracker/
    ```
    http://localhost:8000
    ```
-
-4. The application will automatically load the data from `data.json`
 
 ### Stopping the Server
 
@@ -88,6 +95,7 @@ Press `Ctrl+C` in the terminal where the server is running.
    - Student Name
    - Email Address
    - Student ID
+   - Profile photo (optional)
 3. Click **Add Student**
 4. View all students in the table below
 5. Click **Delete** to remove a student (only if they have no assignments)
@@ -110,65 +118,33 @@ Press `Ctrl+C` in the terminal where the server is running.
 1. Navigate to the **Timeline** tab
 2. View office occupancy by month:
    - **Green cells**: Available (< 80% capacity)
-   - **Yellow cells**: Near full (80-99% capacity)
+   - **Yellow cells**: Near full (80–99% capacity)
    - **Red cells**: Full or over capacity (≥ 100%)
 3. Each cell shows the occupancy fraction (e.g., "3/4" means 3 out of 4 spots filled)
 
 ## Data Persistence
 
-### Method 1: Download & Replace
+All changes (add, delete) are saved automatically to the JSON files under `data/` via the server API. The server must be running for changes to persist.
 
-1. Make changes in the web app (add offices, students, assignments)
-2. Click the **Download JSON** button in the header
-3. Save the file as `data.json`
-4. Replace the existing `data.json` file in the project directory
-5. Click **Refresh Data** to reload
+Deleted entities are not permanently removed — they are appended to the corresponding file under `data_old/` for archival purposes.
 
-### Method 2: Manual Editing
-
-1. Open `data.json` in any text editor
-2. Manually edit the JSON structure:
-   ```json
-   {
-     "offices": [...],
-     "students": [...],
-     "assignments": [...]
-   }
-   ```
-3. Save the file
-4. Click **Refresh Data** in the web app
+Student photos are uploaded via the server and stored as image files under `static/`, referenced by path in the student record.
 
 ### Data Structure
 
-**Office Object:**
+**Office:**
 ```json
-{
-  "id": "off-1",
-  "name": "Room 101",
-  "location": "Building A",
-  "capacity": 4
-}
+{ "id": "off-1", "name": "Room 101", "location": "Building A", "capacity": 4 }
 ```
 
-**Student Object:**
+**Student:**
 ```json
-{
-  "id": "stu-1",
-  "name": "John Doe",
-  "email": "john@university.edu",
-  "studentId": "S12345"
-}
+{ "id": "stu-1", "name": "John Doe", "email": "john@example.com", "studentId": "S12345", "photo": "static/photo_johndoe_123.jpg" }
 ```
 
-**Assignment Object:**
+**Assignment:**
 ```json
-{
-  "id": "asn-1",
-  "studentId": "stu-1",
-  "officeId": "off-1",
-  "startDate": "2026-02-01",
-  "endDate": "2026-06-30"
-}
+{ "id": "asn-1", "studentId": "stu-1", "officeId": "off-1", "startDate": "2026-02-01", "endDate": "2026-06-30" }
 ```
 
 ## Validation Rules
@@ -181,27 +157,19 @@ Press `Ctrl+C` in the terminal where the server is running.
   - Cannot delete offices with active assignments
   - Cannot delete students with active assignments
 
-## Tips
-
-- Use the **Refresh Data** button after manually editing `data.json`
-- The timeline automatically adjusts to show all months covered by assignments
-- Color coding helps identify offices nearing capacity
-- All changes are stored in memory until you download the JSON file
-- IDs are automatically generated when adding new items
-
 ## Troubleshooting
 
 **Problem**: Page shows "Error loading data"
-- **Solution**: Ensure `data.json` exists and contains valid JSON. Check the browser console for details.
+- **Solution**: Ensure the server is running and the `data/` directory contains valid JSON files. Check the browser console for details.
 
 **Problem**: Changes don't persist after refresh
-- **Solution**: You must download the JSON file and replace the existing `data.json`, then click Refresh Data.
+- **Solution**: The server must be running. Changes are saved via API — if the server is stopped, writes will fail silently in the browser.
 
 **Problem**: Timeline shows empty
-- **Solution**: Ensure you have at least one office registered. The timeline will show current year by default if no assignments exist.
+- **Solution**: Ensure you have at least one office registered. The timeline will show the current year by default if no assignments exist.
 
 **Problem**: Cannot delete office or student
-- **Solution**: Delete all their assignments first, then delete the office/student.
+- **Solution**: Delete all their assignments first, then delete the office or student.
 
 ## Browser Compatibility
 
@@ -209,11 +177,3 @@ Press `Ctrl+C` in the terminal where the server is running.
 - Firefox 88+
 - Safari 14+
 - Edge 90+
-
-## License
-
-This is a demonstration project for educational purposes.
-
-## Support
-
-For issues or questions, please check the validation messages displayed in the app and the browser console for error details.

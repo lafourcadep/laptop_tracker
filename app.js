@@ -4,7 +4,7 @@
 
 // Global data storage
 let data = {
-    offices: [],
+    laptops: [],
     students: [],
     assignments: []
 };
@@ -20,14 +20,14 @@ async function loadData() {
     try {
         const cacheBust = '?' + Date.now();
         const [officesRes, studentsRes, assignmentsRes] = await Promise.all([
-            fetch('data/offices.json' + cacheBust),
+            fetch('data/laptops.json' + cacheBust),
             fetch('data/students.json' + cacheBust),
             fetch('data/assignments.json' + cacheBust)
         ]);
         if (!officesRes.ok || !studentsRes.ok || !assignmentsRes.ok) {
             throw new Error('Failed to load data');
         }
-        data.offices = await officesRes.json();
+        data.laptops = await officesRes.json();
         data.students = await studentsRes.json();
         data.assignments = await assignmentsRes.json();
         showMessage('Donnees chargees', 'success');
@@ -197,8 +197,8 @@ async function addOffice(event) {
         capacity: 1
     };
 
-    data.offices.push(newOffice);
-    await saveCollection('offices');
+    data.laptops.push(newOffice);
+    await saveCollection('laptops');
     renderOffices();
     populateDropdowns();
     document.getElementById('officeForm').reset();
@@ -213,7 +213,7 @@ let editingOfficeId = null;
  * Open the edit modal for an ordinateur (laptop)
  */
 function editOffice(officeId) {
-    const office = data.offices.find(o => o.id === officeId);
+    const office = data.laptops.find(o => o.id === officeId);
     if (!office) return;
     editingOfficeId = officeId;
     document.getElementById('editOfficeBrand').value = office.brand || '';
@@ -241,7 +241,7 @@ function closeEditOfficeModal() {
 async function saveEditOffice(event) {
     event.preventDefault();
 
-    const office = data.offices.find(o => o.id === editingOfficeId);
+    const office = data.laptops.find(o => o.id === editingOfficeId);
     if (!office) return;
 
     const brand = document.getElementById('editOfficeBrand').value.trim();
@@ -277,7 +277,7 @@ async function saveEditOffice(event) {
         await saveCollection('assignments');
     }
 
-    await saveCollection('offices');
+    await saveCollection('laptops');
     renderOffices();
     renderAssignments();
     populateDropdowns();
@@ -290,7 +290,7 @@ async function saveEditOffice(event) {
  * Delete an office
  */
 async function deleteOffice(officeId) {
-    const office = data.offices.find(o => o.id === officeId);
+    const office = data.laptops.find(o => o.id === officeId);
     if (!office) return;
 
     // Check if office has assignments
@@ -301,9 +301,9 @@ async function deleteOffice(officeId) {
     }
 
     if (confirm(`Supprimer l'ordinateur "${office.name}" ?`)) {
-        data.offices = data.offices.filter(o => o.id !== officeId);
-        await archiveItems('offices', [office]);
-        await saveCollection('offices');
+        data.laptops = data.laptops.filter(o => o.id !== officeId);
+        await archiveItems('laptops', [office]);
+        await saveCollection('laptops');
         renderOffices();
         populateDropdowns();
         renderTimeline();
@@ -317,7 +317,7 @@ async function deleteOffice(officeId) {
 function renderOffices() {
     const container = document.getElementById('officesTable');
 
-    if (data.offices.length === 0) {
+    if (data.laptops.length === 0) {
         container.innerHTML = '<div class="empty-state">Aucun ordinateur enregistre.</div>';
         return;
     }
@@ -336,7 +336,7 @@ function renderOffices() {
                 </tr>
             </thead>
             <tbody>
-                ${data.offices.map(office => {
+                ${data.laptops.map(office => {
                     const autoOui = office.autorisationSortie === 'oui';
                     const autoBadge = autoOui
                         ? `<span class="autorisation-badge oui">Oui</span>`
@@ -604,7 +604,7 @@ function populateDropdowns() {
         data.students.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
 
     officeSelect.innerHTML = '<option value="">-- Choisir un ordinateur --</option>' +
-        data.offices.map(o => `<option value="${o.id}">${escapeHtml(o.brand || o.name)} ${escapeHtml(o.serialNumber || '')} (${o.year || ''})</option>`).join('');
+        data.laptops.map(o => `<option value="${o.id}">${escapeHtml(o.brand || o.name)} ${escapeHtml(o.serialNumber || '')} (${o.year || ''})</option>`).join('');
 }
 
 /**
@@ -634,7 +634,7 @@ function validateAssignment(studentId, officeId, startDate, endDate) {
     }
 
     // Get office capacity
-    const office = data.offices.find(o => o.id === officeId);
+    const office = data.laptops.find(o => o.id === officeId);
     if (!office) {
         showMessage('Ordinateur introuvable', 'error');
         return false;
@@ -694,7 +694,7 @@ async function addAssignment(event) {
     document.getElementById('assignmentForm').reset();
 
     const student = data.students.find(s => s.id === studentId);
-    const office = data.offices.find(o => o.id === officeId);
+    const office = data.laptops.find(o => o.id === officeId);
     showMessage(
         `Affectation creee : ${student.name} → ${office.brand || office.name} ${office.serialNumber || ''} (du ${startDate} au ${endDate})`,
         'success'
@@ -709,7 +709,7 @@ async function deleteAssignment(assignmentId) {
     if (!assignment) return;
 
     const student = data.students.find(s => s.id === assignment.studentId);
-    const office = data.offices.find(o => o.id === assignment.officeId);
+    const office = data.laptops.find(o => o.id === assignment.officeId);
 
     if (confirm(`Supprimer l'affectation : ${student.name} → ${office ? (office.brand || office.name) + ' ' + (office.serialNumber || '') : 'Inconnu'} ?`)) {
         data.assignments = data.assignments.filter(a => a.id !== assignmentId);
@@ -739,7 +739,7 @@ function editAssignment(assignmentId) {
         `<option value="${s.id}"${s.id === assignment.studentId ? ' selected' : ''}>${escapeHtml(s.name)}</option>`
     ).join('');
 
-    officeSelect.innerHTML = data.offices.map(o =>
+    officeSelect.innerHTML = data.laptops.map(o =>
         `<option value="${o.id}"${o.id === assignment.officeId ? ' selected' : ''}>${escapeHtml(o.brand || o.name)} ${escapeHtml(o.serialNumber || '')} (${o.year || ''})</option>`
     ).join('');
 
@@ -794,7 +794,7 @@ async function saveEditAssignment(event) {
     renderTimeline();
     closeEditAssignmentModal();
     const student = data.students.find(s => s.id === studentId);
-    const office = data.offices.find(o => o.id === officeId);
+    const office = data.laptops.find(o => o.id === officeId);
     showMessage(`Affectation modifiee : ${student.name} → ${office.brand || office.name} ${office.serialNumber || ''}`, 'success');
 }
 
@@ -823,7 +823,7 @@ function renderAssignments() {
             <tbody>
                 ${data.assignments.map(assignment => {
                     const student = data.students.find(s => s.id === assignment.studentId);
-                    const office = data.offices.find(o => o.id === assignment.officeId);
+                    const office = data.laptops.find(o => o.id === assignment.officeId);
                     return `
                         <tr>
                             <td>${student ? escapeHtml(student.name) : 'Inconnu'}</td>
@@ -936,7 +936,7 @@ function getCapacityClass(occupancy, capacity) {
 function renderTimeline() {
     const container = document.getElementById('timelineContainer');
 
-    if (data.offices.length === 0) {
+    if (data.laptops.length === 0) {
         container.innerHTML = '<div class="empty-state">Aucun ordinateur a afficher dans le planning.</div>';
         return;
     }
@@ -970,7 +970,7 @@ function renderTimeline() {
 
     // Data rows
     const tbody = document.createElement('tbody');
-    data.offices.forEach(office => {
+    data.laptops.forEach(office => {
         const row = document.createElement('tr');
 
         const nameTd = document.createElement('td');
